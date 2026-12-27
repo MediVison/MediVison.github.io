@@ -6,8 +6,8 @@
 
   /* ---------- 首屏：数据 → 大脑 → 临床应用 闭环 ---------- */
   var LT = {
-    zh: { nodes: [["数据", "脱敏 · 标注 · 评测集"], ["大脑", "U-SAM · 多模态 · 状态大脑"], ["落地", "Sage 流程 · 工作台 · 医生复核"]], ret: "复核留痕回流", c2: "递归自我改进 · 数据 · 大脑 · 落地", c3: "MEDIVISION" },
-    en: { nodes: [["Data", "de-identified · annotated · eval"], ["Brain", "U-SAM · MLLM · state brain"], ["Deploy", "Sage flows · workbench · review"]], ret: "review flows back", c2: "recursive self-improvement · data · brain · deploy", c3: "MEDIVISION" }
+    zh: { nodes: [["数据", "脱敏 · 标注 · 评测集"], ["大脑", "U-SAM · 多模态 · 状态大脑"], ["落地", "Sage 流程 · 工作台 · 医生复核"]], ret: "复核留痕回流", c2: "递归自我改进 · 数据 · 大脑 · 落地", c3: "MEDIVISION-TEAM" },
+    en: { nodes: [["Data", "de-identified · annotated · eval"], ["Brain", "U-SAM · MLLM · state brain"], ["Deploy", "Sage flows · workbench · review"]], ret: "review flows back", c2: "recursive self-improvement · data · brain · deploy", c3: "MEDIVISION-TEAM" }
   };
   function loopSvg(lang) {
     var T = LT[lang] || LT.zh, cx = 360, cy = 300, R = 180, r = 34;
@@ -43,7 +43,7 @@
     l = l === "en" ? "en" : "zh";
     root.dataset.lang = l; root.lang = l === "zh" ? "zh-CN" : "en";
     try { localStorage.setItem("mvb_lang", l); } catch (e) { /* 隐私模式 */ }
-    document.title = l === "zh" ? "MediVision · 核医学科学计算与 AI for Science" : "MediVision · Scientific computing and AI for science in nuclear medicine";
+    document.title = l === "zh" ? "MediVision-Team · 核医学科学计算与 AI for Science" : "MediVision-Team · Scientific computing and AI for science in nuclear medicine";
     Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) { b.classList.toggle("on", b.dataset.lang === l); });
     if (fig) fig.innerHTML = loopSvg(l);
   }

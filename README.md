@@ -5,9 +5,10 @@
 ## 目录结构
 
 ```
-index.html      团队主页：定位（科学计算 / 数据科学 / AI for Science，核医学垂类）、研究方向（数据 / 大脑 / 落地，整体 RSI）、自研成果（Sage / 多模态大模型 / U-SAM / RSI）、核心成员参与的开源工作（Atom / Llama 中文）、项目、团队
+index.html      团队主页（MediVision-Team）：定位（科学计算 / 数据科学 / AI for Science，核医学垂类）、研究方向（数据 / 大脑 / 落地，整体 RSI）、自研成果（Sage / 多模态大模型 / U-SAM / RSI）、核心成员参与的开源工作（Atom / Llama 中文）、项目、团队
 styles.css      主页样式（与子站同一套视觉，但各自独立，互不引用）
 app.js          主页脚本：首屏闭环图、中英切换、入场动画
+assets/         团队 logo（logo-team.svg，回路三节点）；bone 的 logo 内联在子站里，两者不同
 .nojekyll       关掉 Jekyll 处理，文件原样发布
 bone/           MediVision-Bone 项目页  →  https://medivison.github.io/bone/
 ```
