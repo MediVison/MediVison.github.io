@@ -1,98 +1,230 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-lang="zh">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>MediVision · Research</title>
-<meta name="description" content="MediVision 研究项目索引 · MediVision research projects">
-<style>
-  :root { --bg:#070b16; --ink:#e6edf7; --mute:#8b9bb4; --line:rgba(103,232,249,.18); --cyan:#67e8f9; --orange:#fb923c; --blue:#4f8ef7; --font:-apple-system,"PingFang SC","Helvetica Neue",Inter,"Noto Sans SC",sans-serif; --mono:"SF Mono",Menlo,Consolas,monospace; }
-  * { box-sizing:border-box; }
-  html,body { margin:0; background:var(--bg); color:var(--ink); font-family:var(--font); -webkit-font-smoothing:antialiased; }
-  body { min-height:100vh; position:relative; overflow-x:hidden; }
-  .bg { position:fixed; inset:0; pointer-events:none; z-index:0;
-    background:
-      radial-gradient(900px 500px at 15% 0%, rgba(79,142,247,.18), transparent 60%),
-      radial-gradient(700px 500px at 90% 100%, rgba(103,232,249,.10), transparent 60%),
-      linear-gradient(rgba(103,232,249,.045) 1px, transparent 1px) 0 0/72px 72px,
-      linear-gradient(90deg, rgba(103,232,249,.045) 1px, transparent 1px) 0 0/72px 72px;
-    mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%); -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 40%, #000 40%, transparent 100%); }
-  .wrap { position:relative; z-index:1; max-width:980px; margin:0 auto; padding:40px 28px 60px; }
-  .nav { display:flex; align-items:center; justify-content:space-between; }
-  .brand { display:flex; align-items:center; gap:10px; font-weight:600; font-size:17px; }
-  .logo { width:30px; height:30px; border-radius:9px; background:linear-gradient(135deg,var(--blue),#2a5fd6); display:grid; place-items:center; box-shadow:0 0 0 1px rgba(255,255,255,.08), 0 6px 18px rgba(79,142,247,.35); }
-  .logo svg { width:16px; height:16px; }
-  .chip { font:600 10.5px/1 var(--mono); letter-spacing:.14em; color:var(--cyan); border:1px solid var(--line); border-radius:6px; padding:5px 8px; }
-  .hero { padding:96px 0 48px; }
-  .tag { display:flex; align-items:center; gap:12px; font:500 11.5px/1 var(--mono); letter-spacing:.18em; color:var(--cyan); }
-  .tag::before { content:""; width:24px; height:1px; background:var(--cyan); opacity:.8; }
-  .tag span { color:var(--mute); letter-spacing:.04em; font-family:var(--font); font-size:13px; }
-  h1 { margin:18px 0 10px; font-size:clamp(30px,4.6vw,46px); line-height:1.15; letter-spacing:-.01em; font-weight:700; }
-  .sub { margin:0; color:var(--mute); font-size:16px; line-height:1.7; max-width:620px; }
-  .sub .en { display:block; font-size:14px; opacity:.8; margin-top:4px; }
-  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:18px; margin-top:44px; }
-  .card { position:relative; display:block; text-decoration:none; color:inherit; padding:24px 24px 22px; border-radius:16px; background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012)); border:1px solid rgba(255,255,255,.07); transition:transform .25s, border-color .25s, box-shadow .25s; overflow:hidden; }
-  .card::after { content:""; position:absolute; inset:10px; pointer-events:none;
-    background:
-      linear-gradient(var(--cyan),var(--cyan)) 0 0/12px 1px no-repeat, linear-gradient(var(--cyan),var(--cyan)) 0 0/1px 12px no-repeat,
-      linear-gradient(var(--cyan),var(--cyan)) 100% 0/12px 1px no-repeat, linear-gradient(var(--cyan),var(--cyan)) 100% 0/1px 12px no-repeat,
-      linear-gradient(var(--cyan),var(--cyan)) 0 100%/12px 1px no-repeat, linear-gradient(var(--cyan),var(--cyan)) 0 100%/1px 12px no-repeat,
-      linear-gradient(var(--cyan),var(--cyan)) 100% 100%/12px 1px no-repeat, linear-gradient(var(--cyan),var(--cyan)) 100% 100%/1px 12px no-repeat;
-    opacity:.45; }
-  a.card:hover { transform:translateY(-3px); border-color:rgba(103,232,249,.4); box-shadow:0 18px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(103,232,249,.15) inset; }
-  .card .k { font:600 10.5px/1 var(--mono); letter-spacing:.16em; color:var(--cyan); }
-  .card h2 { margin:14px 0 6px; font-size:21px; font-weight:650; letter-spacing:-.01em; }
-  .card p { margin:0; color:var(--mute); font-size:14px; line-height:1.65; }
-  .card p .en { display:block; font-size:13px; opacity:.8; }
-  .card .go { margin-top:18px; display:inline-flex; align-items:center; gap:8px; font-size:13.5px; color:var(--ink); font-weight:600; }
-  .card .go i { font-style:normal; color:var(--cyan); transition:transform .25s; }
-  a.card:hover .go i { transform:translateX(4px); }
-  .stack { display:flex; gap:8px; margin-top:16px; flex-wrap:wrap; }
-  .stack b { font:600 10px/1 var(--mono); letter-spacing:.12em; color:var(--cyan); border:1px solid var(--line); border-radius:5px; padding:5px 7px; }
-  .card.soon { opacity:.6; }
-  .card.soon .k { color:var(--orange); }
-  .card.soon::after { opacity:.2; }
-  .foot { margin-top:72px; padding-top:18px; border-top:1px solid rgba(255,255,255,.06); display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; color:var(--mute); font-size:12.5px; }
-  .foot .n { font:500 10.5px/1 var(--mono); letter-spacing:.14em; color:#eab308; margin-right:8px; }
-  @media (max-width:640px) { .hero { padding:64px 0 32px; } .wrap { padding:28px 20px 48px; } }
-</style>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MediVision · 医学影像智能系统研究团队</title>
+<meta name="description" content="MediVision：算法研究者与临床医生组成的联合团队，沿数据 → 大脑 → 临床应用构建医学影像智能系统。自研 Sage 智能体框架、多模态大模型与 U-SAM 特征提取网络。" />
+<meta property="og:title" content="MediVision · 医学影像智能系统研究团队" />
+<meta property="og:description" content="让医学影像判读可计算、可审计、可迭代。" />
+<meta name="theme-color" content="#070b16" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%232563eb'/%3E%3Cpath d='M44.5 20.5A17 17 0 1 0 49 32' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='24' r='5' fill='%23fb923c'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<script>document.documentElement.dataset.lang = localStorage.getItem("mvb_lang") || (new URLSearchParams(location.search).get("lang")) || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");</script>
 </head>
 <body>
-<div class="bg"></div>
-<div class="wrap">
-  <nav class="nav">
-    <div class="brand"><span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M19.5 9.5A8 8 0 1 0 20 12"/><path d="M20 4v5.5h-5.5"/></svg></span>MediVision</div>
-    <span class="chip">RESEARCH</span>
-  </nav>
+<div class="bg" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="gridlines"></div><div class="particles" id="particles"></div></div>
 
-  <header class="hero">
-    <div class="tag">MEDIVISION <span>医学影像智能判读 · 研究项目</span></div>
-    <h1>把每一次判读做成可审计的结构化结论。</h1>
-    <p class="sub">这里汇总 MediVision 名下的研究项目、技术报告与论文成果，陆续发布。
-      <span class="en">An index of MediVision research projects, technical reports and papers. More to come.</span></p>
-  </header>
-
-  <main class="grid">
-    <a class="card" href="./bone/">
-      <div class="k">PROJECT · 01</div>
-      <h2>MediVision-Bone</h2>
-      <p>全身骨显像智能判读 · 研究预览。自研 Sage 智能体框架驱动的判读流水线，自研状态大脑给出病例级分级与把握度，RSI 自我迭代回路。
-        <span class="en">Whole-body bone scintigraphy reading, research preview: a Sage-driven reading pipeline, a self-developed case-level brain, and an RSI self-improvement loop.</span></p>
-      <div class="stack"><b>SAGE</b><b>BRAIN</b><b>RSI</b></div>
-      <div class="go">进入项目页 / Open <i>→</i></div>
-    </a>
-    <div class="card soon">
-      <div class="k">PAPERS · SOON</div>
-      <h2>论文与成果</h2>
-      <p>方法报告、评测结果与配套页面整理中，发布后在此列出。
-        <span class="en">Papers, evaluation write-ups and companion pages will be listed here as they are released.</span></p>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#2563eb"/><path d="M44.5 20.5A17 17 0 1 0 49 32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="24" r="5" fill="#fb923c"/></svg><span>MediVision</span><em class="mono">RESEARCH</em></a>
+    <nav class="links">
+      <a href="#focus"><span class="zh">研究方向</span><span class="en">Directions</span></a>
+      <a href="#work"><span class="zh">自研成果</span><span class="en">Research</span></a>
+      <a href="#projects"><span class="zh">项目</span><span class="en">Projects</span></a>
+      <a href="#team"><span class="zh">团队</span><span class="en">Team</span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="seg" role="group" aria-label="Language"><button class="lang-btn" data-lang="zh">中文</button><button class="lang-btn" data-lang="en">EN</button></div>
+      <a class="btn ghost small" href="./bone/">MediVision-Bone →</a>
     </div>
-  </main>
+  </div>
+</header>
 
-  <footer class="foot">
-    <div><span class="n">NOTICE</span>科研项目，非医疗器械，输出不作为临床诊断依据。 · Research project, not a medical device.</div>
-    <div>© 2026 MediVision</div>
-  </footer>
-</div>
+<main id="top">
+<!-- ============ 首屏 ============ -->
+<section class="hero">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="sweep" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-text">
+      <div class="tag"><span class="mono">MEDIVISION · RESEARCH GROUP</span><span class="zh">医学影像智能系统 · 研究团队</span><span class="en">Medical imaging AI · research group</span></div>
+      <h1><span class="zh">让医学影像判读<br />可计算、可审计、可迭代。</span><span class="en">Medical image reading that is computable, auditable and self-improving.</span></h1>
+      <p class="lead zh">MediVision 是算法研究者与临床医生组成的联合团队。我们沿着 <b>数据 → 大脑 → 临床应用</b> 一条线做事：在院内沉淀数据，自研模型与智能体框架，再回到科室的日常判读里，由医生的每一次复核推动下一版。</p>
+      <p class="lead en">MediVision is a joint team of algorithm researchers and clinicians. We work along one line, <b>data → brain → clinical application</b>: curate data inside the hospital, build our own models and agent framework, and bring them back into daily reading, where every physician review drives the next version.</p>
+      <div class="cta">
+        <a class="btn primary" href="#focus"><span class="zh">研究方向</span><span class="en">Directions</span></a>
+        <a class="btn ghost" href="#work"><span class="zh">自研成果</span><span class="en">What we built</span></a>
+      </div>
+      <div class="stack-strip" aria-label="In-house stack">
+        <span><i>SAGE</i><span class="zh">智能体框架</span><span class="en">agent framework</span></span>
+        <span><i>MLLM</i><span class="zh">多模态大模型</span><span class="en">multimodal LLM</span></span>
+        <span><i>U-SAM</i><span class="zh">特征提取网络</span><span class="en">feature network</span></span>
+        <span><i>RSI</i><span class="zh">自我迭代</span><span class="en">self-improvement</span></span>
+      </div>
+    </div>
+    <div class="hero-stage hud">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="readout mono" aria-hidden="true"><div><b>LOOP</b>data → brain → clinic</div><div><b>RUNTIME</b>sage</div><div><b>MODELS</b>mllm · u-sam · brain</div><div><b>REVIEW</b>physician in the loop</div></div>
+      <svg id="loopFig" class="fig" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid meet" aria-label="Data, brain and clinical application loop"></svg>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 01 研究方向 ============ -->
+<section class="sec" id="focus">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag"><span class="mono">01 · DIRECTIONS</span><span class="zh">研究方向</span><span class="en">Directions</span></div>
+      <h2><span class="zh">三件事，串成一条闭环。</span><span class="en">Three things, chained into one loop.</span></h2>
+      <p class="sub zh">数据决定模型的上限，大脑决定系统能做什么，临床应用决定这些是否真的有用；医生的复核再把临床变回数据。</p>
+      <p class="sub en">Data sets the ceiling, the brain decides what the system can do, and clinical application decides whether any of it is useful. Physician review then turns the clinic back into data.</p>
+    </div>
+    <div class="grid3">
+      <article class="tcard reveal">
+        <div class="tc-head"><i>DATA</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">数据</span><span class="en">Data</span></h3>
+        <p class="zh">在院内建立可追溯的数据底座：脱敏、结构化标注、配对评测集。复核留痕自动转为训练与评测样本，数据随使用增长。</p>
+        <p class="en">A traceable data base inside the hospital: de-identification, structured annotation, paired evaluation sets. Review logs turn into training and evaluation samples automatically, so the data grows with use.</p>
+        <ul class="list">
+          <li><span class="zh">单向加密编号，映射表与密钥不出院</span><span class="en">One-way encrypted IDs; key and mapping never leave the hospital</span></li>
+          <li><span class="zh">逐框结构化标注规范，医生与模型共用一套字段</span><span class="en">Box-level structured annotation spec shared by physicians and models</span></li>
+          <li><span class="zh">新旧版本在同一批病例上配对评测</span><span class="en">Paired evaluation of versions on the same cases</span></li>
+        </ul>
+      </article>
+      <article class="tcard reveal">
+        <div class="tc-head"><i>BRAIN</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">大脑</span><span class="en">Brain</span></h3>
+        <p class="zh">自研模型栈：U-SAM 特征提取网络、多模态大模型、病例级状态大脑。在院内脱敏数据上训练与校准，输出带把握度的结构化结论。</p>
+        <p class="en">Our own model stack: the U-SAM feature network, a multimodal large model and a case-level state brain, trained and calibrated on de-identified in-hospital data, emitting structured conclusions with confidence.</p>
+        <ul class="list">
+          <li><span class="zh">U-SAM 统一表征，服务检测、分割与判读</span><span class="en">U-SAM shared representation for detection, segmentation and reading</span></li>
+          <li><span class="zh">多模态读图，按规则写依据</span><span class="en">Multimodal reading with evidence written by the rules</span></li>
+          <li><span class="zh">把握度经过校准，低把握度转人工</span><span class="en">Calibrated confidence; low confidence goes to a human</span></li>
+        </ul>
+      </article>
+      <article class="tcard reveal">
+        <div class="tc-head"><i>CLINICAL</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">临床应用</span><span class="en">Clinical application</span></h3>
+        <p class="zh">用 Sage 智能体框架把模型编排成可审计的判读流程，落到医生每天用的工作台。医生在回路中，签发权在医生。</p>
+        <p class="en">The Sage agent framework orchestrates the models into an auditable reading flow that lives in the physicians' daily workbench. The physician stays in the loop and holds the final say.</p>
+        <ul class="list">
+          <li><span class="zh">判读规则独立成文，与模型解耦</span><span class="en">Reading rules kept as a separate document, decoupled from models</span></li>
+          <li><span class="zh">工作台 + 判读助手，每一步可追溯</span><span class="en">Workbench + reading assistant, every step traceable</span></li>
+          <li><span class="zh">人工复核与版本放行门槛</span><span class="en">Human review and release gates</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 自研成果 ============ -->
+<section class="sec alt" id="work">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag"><span class="mono">02 · RESEARCH</span><span class="zh">自研成果</span><span class="en">What we built</span></div>
+      <h2><span class="zh">框架、模型、网络，三层都是自己的。</span><span class="en">Framework, model, network: all three built in-house.</span></h2>
+      <p class="sub zh">不是在现成产品上做集成，而是把底层握在自己手里，才能在院内数据上持续迭代。</p>
+      <p class="sub en">Not an integration of off-the-shelf products. Owning the lower layers is what makes continuous iteration on in-hospital data possible.</p>
+    </div>
+    <div class="grid3">
+      <article class="tcard reveal">
+        <div class="tc-head"><i>SAGE</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">Sage 智能体框架</span><span class="en">Sage agent framework</span></h3>
+        <p class="zh">面向医疗流程的自研智能体运行时。判读写成流程，每个节点声明输入输出字段与工具，运行轨迹逐步落盘，任意一例可回放到任意一步；规则与模型解耦，换模型不丢规则。</p>
+        <p class="en">A self-developed agent runtime for clinical workflows. A reading is written as a flow; each node declares its input/output fields and tools, and the run trace is logged step by step, so any case replays to any step. Rules are decoupled from models, so swapping a model keeps the rules.</p>
+        <div class="status"><i></i><span class="zh">已用于 MediVision-Bone</span><span class="en">In use in MediVision-Bone</span></div>
+      </article>
+      <article class="tcard reveal">
+        <div class="tc-head"><i>MLLM</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">自研多模态大模型</span><span class="en">Multimodal large model</span></h3>
+        <p class="zh">面向医学影像的图文联合模型：读图、按编号逐框判断部位与性质、按规则写依据。在院内脱敏影像与结构化标注上训练，与检测、分流解耦，可独立评测与升级。</p>
+        <p class="en">An image-text model for medical imaging: it reads the scan, judges each numbered box for site and nature, and writes evidence by the rules. Trained on de-identified in-hospital images with structured annotations; decoupled from detection and triage, so it is evaluated and upgraded on its own.</p>
+        <!-- TODO: 模型规模、训练数据量、评测结果（如决定公开）、论文/报告链接 -->
+        <div class="status"><i></i><span class="zh">首个落地：骨显像判读</span><span class="en">First deployment: bone scintigraphy</span></div>
+      </article>
+      <article class="tcard reveal">
+        <div class="tc-head"><i>U-SAM</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">U-SAM 特征提取网络</span><span class="en">U-SAM feature network</span></h3>
+        <p class="zh">面向医学影像的自研特征提取骨干：U 形多尺度结构与可提示的分割能力结合，让检测、分割与下游判读共用同一套表征。</p>
+        <p class="en">A self-developed feature-extraction backbone for medical images, combining a U-shaped multi-scale design with promptable segmentation, so detection, segmentation and downstream reading share one representation.</p>
+        <!-- TODO: U-SAM 结构说明、训练数据、指标与论文链接 -->
+        <div class="status"><i></i><span class="zh">详情整理中</span><span class="en">Details coming</span></div>
+      </article>
+    </div>
+    <div class="band reveal">
+      <div class="band-text">
+        <i class="mono">RSI · SELF-IMPROVEMENT</i>
+        <h3><span class="zh">把每一次复核变成下一版。</span><span class="en">Every review becomes the next version.</span></h3>
+        <p class="zh">医生的每次确认与改判都成为标注，自动进入训练与评测集；新版本必须在同一批病例上配对评测通过，才能替换旧版本。规则也在回路里：从数据中验证出的模式写进判读规则，再配对评测后保留。</p>
+        <p class="en">Every physician confirmation or override becomes a label and enters the training and evaluation sets automatically. A new version replaces the old one only after passing a paired evaluation on the same cases. Rules are in the loop too: patterns verified in the data are written into the reading rules, then kept only after paired testing.</p>
+      </div>
+      <a class="btn ghost" href="./bone/#rsi"><span class="zh">看回路图</span><span class="en">See the loop</span> →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 03 项目 ============ -->
+<section class="sec" id="projects">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag"><span class="mono">03 · PROJECTS</span><span class="zh">项目与论文</span><span class="en">Projects & papers</span></div>
+      <h2><span class="zh">从一个科室的一类检查开始。</span><span class="en">Starting with one exam type in one department.</span></h2>
+    </div>
+    <div class="grid2">
+      <a class="pcard reveal hud" href="./bone/">
+        <div class="tc-head"><i>PROJECT · 01</i><span class="chip-dot"></span></div>
+        <h3>MediVision-Bone</h3>
+        <p class="zh">全身骨显像智能判读 · 研究预览。Sage 驱动的判读流水线、候选引导读图、自研状态大脑、医生复核留痕与 RSI 自我迭代回路。</p>
+        <p class="en">Whole-body bone scintigraphy reading, research preview: a Sage-driven pipeline, candidate-guided reading, a self-developed case-level brain, logged physician review and the RSI loop.</p>
+        <div class="tags"><b>SAGE</b><b>MLLM</b><b>BRAIN</b><b>RSI</b></div>
+        <div class="go"><span class="zh">进入项目页</span><span class="en">Open project page</span> <em>→</em></div>
+      </a>
+      <div class="pcard soon reveal">
+        <div class="tc-head"><i>PAPERS · SOON</i></div>
+        <h3><span class="zh">论文与成果</span><span class="en">Papers & results</span></h3>
+        <p class="zh">方法报告、评测结果与配套页面整理中，发布后在此列出。</p>
+        <p class="en">Papers, evaluation write-ups and companion pages will be listed here as they are released.</p>
+        <!-- TODO: 每篇论文一个子目录 papers/<slug>/，这里加一张 <a class="pcard"> 卡片 -->
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 04 团队 ============ -->
+<section class="sec alt" id="team">
+  <div class="wrap">
+    <div class="team-in">
+      <div class="reveal">
+        <div class="tag"><span class="mono">04 · TEAM</span><span class="zh">团队</span><span class="en">Team</span></div>
+        <h2><span class="zh">算法研究者和临床医生，坐在同一张桌子前。</span><span class="en">Algorithm researchers and clinicians at the same table.</span></h2>
+        <p class="sub zh">MediVision 由算法与工程研究者、核医学与影像科医生共同组成。工程侧负责框架、模型与工作台，临床侧负责判读规则、复核与评测标准；每一版模型是否放行，由医生说了算。</p>
+        <p class="sub en">MediVision brings together algorithm and systems researchers with nuclear medicine and radiology physicians. The engineering side owns the framework, models and workbench; the clinical side owns the reading rules, review and evaluation standards. Whether a model version ships is the physicians' call.</p>
+        <ul class="principles">
+          <li><i class="mono">01</i><b><span class="zh">医生在回路</span><span class="en">Physician in the loop</span></b><span><span class="zh">复核、改判、放行都由医生完成并留痕</span><span class="en">Review, override and release are done and logged by physicians</span></span></li>
+          <li><i class="mono">02</i><b><span class="zh">规则先于模型</span><span class="en">Rules before models</span></b><span><span class="zh">判读规则独立成文，模型换代规则不丢</span><span class="en">Reading rules are a separate document that survives model upgrades</span></span></li>
+          <li><i class="mono">03</i><b><span class="zh">数据不出院</span><span class="en">Data stays in the hospital</span></b><span><span class="zh">训练、评测、推理都在院内服务器，不经公网</span><span class="en">Training, evaluation and inference run on in-hospital servers, never over the public internet</span></span></li>
+        </ul>
+      </div>
+      <div class="team-side">
+        <div class="tcard reveal">
+          <div class="tc-head"><i>MEMBERS</i></div>
+          <h3><span class="zh">成员与合作单位</span><span class="en">Members & partners</span></h3>
+          <p class="zh">名单整理中，后续公开。</p>
+          <p class="en">List in preparation.</p>
+          <!-- TODO: 成员（姓名 / 角色）、合作单位；是否公开由团队决定 -->
+        </div>
+        <div class="tcard reveal">
+          <div class="tc-head"><i>COLLABORATE</i></div>
+          <h3><span class="zh">合作</span><span class="en">Collaboration</span></h3>
+          <p class="zh">欢迎多中心评测、方法讨论与临床合作。技术报告与代码整理中。</p>
+          <p class="en">Multi-center evaluation, methods discussion and clinical collaboration are welcome. Technical report and code are being prepared.</p>
+          <!-- TODO: 联系方式（mailto / GitHub 组织链接） -->
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="mono">MEDIVISION · 2026</span>
+    <span class="zh">科研项目，非医疗器械，输出不作为临床诊断依据。</span><span class="en">Research project, not a medical device. Outputs are not for clinical diagnosis.</span>
+    <a href="./bone/">MediVision-Bone →</a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
 </body>
 </html>
