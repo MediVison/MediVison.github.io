@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>MediVision-Bone · 全身骨显像智能判读</title>
+<meta name="description" content="MediVision-Bone：自研 Sage 智能体框架驱动的全身骨显像判读系统。候选引导读图、自研状态大脑、医生复核留痕与 RSI 自我迭代，数据不出院。" />
+<meta property="og:title" content="MediVision-Bone · 全身骨显像智能判读" />
+<meta property="og:description" content="看得见每一个热点，说得清每一个判断。" />
+<meta name="theme-color" content="#070b16" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%232563eb'/%3E%3Cpath d='M44.5 20.5A17 17 0 1 0 49 32' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='24' r='5' fill='%23fb923c'/%3E%3C/svg%3E" />
+<link rel="stylesheet" href="styles.css" />
+<script>document.documentElement.dataset.lang = localStorage.getItem("mvb_lang") || (new URLSearchParams(location.search).get("lang")) || (navigator.language.toLowerCase().startsWith("zh") ? "zh" : "en");</script>
+</head>
+<body>
+<div class="bg" aria-hidden="true"><div class="aurora a1"></div><div class="aurora a2"></div><div class="gridlines"></div><div class="particles" id="particles"></div></div>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top"><svg class="logo" viewBox="0 0 64 64" width="30" height="30" aria-hidden="true"><rect x="2" y="2" width="60" height="60" rx="15" fill="#2563eb"/><path d="M44.5 20.5A17 17 0 1 0 49 32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="24" r="5" fill="#fb923c"/></svg><span>MediVision-Bone</span><em class="mono">RESEARCH</em></a>
+    <nav class="links">
+      <a href="#method"><span class="zh">架构</span><span class="en">Architecture</span></a>
+      <a href="#stack"><span class="zh">自研栈</span><span class="en">Stack</span></a>
+      <a href="#rsi"><span class="zh">自我迭代</span><span class="en">Self-improvement</span></a>
+      <a href="#workbench"><span class="zh">工作台</span><span class="en">Workbench</span></a>
+      <a href="#safety"><span class="zh">安全与质控</span><span class="en">Safety & QC</span></a>
+    </nav>
+    <div class="nav-right">
+      <div class="seg" role="group" aria-label="Language"><button class="lang-btn" data-lang="zh">中文</button><button class="lang-btn" data-lang="en">EN</button></div>
+      <a class="btn ghost small" href="#contact"><span class="zh">技术报告</span><span class="en">Tech report</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+<!-- ============ 首屏 ============ -->
+<section class="hero">
+  <div class="floor" aria-hidden="true"></div>
+  <div class="sweep" aria-hidden="true"></div>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <div class="tag"><span class="mono">MEDIVISION-BONE · 2026</span><span class="zh">全身骨显像智能判读 · 研究预览</span><span class="en">Whole-body bone scintigraphy · research preview</span></div>
+      <h1><span class="zh">看得见每一个热点，<br>说得清每一个判断。</span><span class="en">See every hotspot.<br>Explain every call.</span></h1>
+      <p class="lead zh">自研 <b>Sage</b> 智能体框架驱动的判读流水线：把全身骨显像上每一处浓聚当作候选逐一判断，由自研状态大脑给出病例级分级与把握度，不确定的交给医生。每一次复核都回流为下一版的训练与评测数据。</p>
+      <p class="lead en">A reading pipeline on our own <b>Sage</b> agent framework: every focus of uptake is a candidate judged one by one, a self-developed case-level brain grades the case with a confidence score, and uncertain cases go to the physician. Every review flows back as training and evaluation data for the next version.</p>
+      <div class="cta">
+        <a class="btn primary" href="#method"><span class="zh">看架构</span><span class="en">Architecture</span></a>
+        <a class="btn ghost" href="#rsi"><span class="zh">自我迭代回路</span><span class="en">Self-improvement loop</span></a>
+      </div>
+      <div class="stack-strip" aria-hidden="true">
+        <span><i class="mono">SAGE</i><span class="zh">自研智能体框架</span><span class="en">agent framework</span></span>
+        <span><i class="mono">BRAIN</i><span class="zh">自研状态大脑</span><span class="en">case-level brain</span></span>
+        <span><i class="mono">RSI</i><span class="zh">自我迭代</span><span class="en">self-improvement</span></span>
+      </div>
+    </div>
+    <div class="hero-stage hud" aria-hidden="true">
+      <div class="halo"></div>
+      <div class="readout mono"><div><b>SCAN</b> anterior · posterior</div><div><b>CANDIDATES</b> 07</div><div><b>RUNTIME</b> sage/flow:judge</div><div><b>BRAIN</b> mvb-brain · calibrated</div></div>
+      <svg id="heroFig" class="fig" viewBox="-190 0 780 800" preserveAspectRatio="xMidYMid meet"></svg>
+      <div class="judge-card">
+        <div class="jc-head"><span class="mono">CASE · <span class="zh">示意</span><span class="en">illustrative</span></span><i class="live"></i></div>
+        <div class="jc-tier"><span class="zh">可疑转移</span><span class="en">Suspicious for metastasis</span></div>
+        <div class="tierbar"><i></i><i></i><i class="on"></i><i></i></div>
+        <div class="jc-row"><span class="zh">把握度 <b>0.78</b></span><span class="en">Confidence <b>0.78</b></span><s></s><span class="zh">候选 <b>7</b></span><span class="en"><b>7</b> candidates</span><s></s><span class="zh">关键 <b>2</b></span><span class="en"><b>2</b> key</span></div>
+        <div class="jc-foot"><span class="zh">分流：需人工复核</span><span class="en">Triage: physician review</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 架构 ============ -->
+<section class="sec" id="method">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag"><span class="mono">01 · ARCHITECTURE</span><span class="zh">架构</span><span class="en">Architecture</span></div>
+      <h2><span class="zh">一条由 Sage 驱动的判读流水线，每一步都是结构化字段。</span><span class="en">One reading pipeline run by Sage. Every step emits structured fields.</span></h2>
+      <p class="zh sub">检测模型负责不漏，多模态模型负责逐框解释，自研状态大脑负责病例级分级与把握度，医生负责终审。判读规则独立成文，与模型解耦；运行轨迹可回放、可审计。</p>
+      <p class="en sub">A detector makes sure nothing is missed, a multimodal model explains each box, a self-developed case-level brain grades the case with a confidence score, and the physician has the final say. Reading rules are written separately from the models; every run can be replayed and audited.</p>
+    </div>
+    <div class="arch hud reveal"><svg id="archSvg" viewBox="0 0 1200 600" preserveAspectRatio="xMidYMid meet"></svg></div>
+    <div class="arch-notes reveal">
+      <div class="note"><i class="mono">01</i><b><span class="zh">候选检测</span><span class="en">Candidate detection</span></b><span class="zh">检测模型在前位与后位图上找出所有值得看的浓聚，编号成框。宁可多框，不要漏框。</span><span class="en">The detector finds every focus worth a look on both views and numbers them. Better an extra box than a missed one.</span></div>
+      <div class="note"><i class="mono">02</i><b><span class="zh">引导读图</span><span class="en">Guided reading</span></b><span class="zh">多模态模型按编号逐框判断部位、强度与性质。输入只有图像、基本信息、临床诊断与既往片结论，不读本次报告。</span><span class="en">A multimodal model reads each numbered box: site, intensity, nature. Inputs are images, demographics, diagnosis and prior conclusions only. The current report is never read.</span></div>
+      <div class="note"><i class="mono">03</i><b><span class="zh">自研状态大脑</span><span class="en">Case-level brain</span></b><span class="zh">综合每一框的判断、原发癌种转移模式与病史，给出病例级分级与经过校准的把握度，并决定自动出具还是人工复核。</span><span class="en">Combines the per-box calls, primary-tumor patterns and history into a case grade with a calibrated confidence, and decides between auto-issue and physician review.</span></div>
+      <div class="note"><i class="mono">04</i><b><span class="zh">医生复核</span><span class="en">Physician review</span></b><span class="zh">逐框确认、改判或标记关键病灶，全部留痕，回流成下一版的训练与评测数据。</span><span class="en">Confirm, override or flag key lesions box by box. Everything is logged and flows back as data for the next version.</span></div>
+    </div>
+    <div class="term-row reveal">
+      <div class="term-text">
+        <div class="tag"><span class="mono">OUTPUT</span><span class="zh">结构化输出</span><span class="en">Structured output</span></div>
+        <h3><span class="zh">结论是字段，不是一段话。</span><span class="en">The conclusion is a record, not a paragraph.</span></h3>
+        <p class="zh">每一例的输出都是同一套字段：病例级分级、把握度、分流决定、逐框判断、引用的规则和运行轨迹。报告文字从这些字段生成，而不是反过来；也绝不从本次报告原文拼接。</p>
+        <p class="en">Every case produces the same record: case grade, confidence, triage decision, per-box calls, the rules cited and the run trace. Report text is generated from these fields, never the other way round, and never stitched from the original report.</p>
+      </div>
+      <div class="term hud"><div class="term-bar"><i></i><i></i><i></i><span class="mono">sage · flow:judge · case S7c2e…</span></div><pre class="mono" id="termOut" aria-label="structured output"></pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 自研栈 ============ -->
+<section class="sec alt" id="stack">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag"><span class="mono">02 · IN-HOUSE STACK</span><span class="zh">自研栈</span><span class="en">In-house stack</span></div>
+      <h2><span class="zh">框架、大脑、迭代机制，三样都是自己的。</span><span class="en">Framework, brain and improvement loop: all three are ours.</span></h2>
+    </div>
+    <div class="grid3">
+      <article class="tcard reveal">
+        <div class="tc-head"><i class="mono">SAGE</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">Sage 智能体框架</span><span class="en">Sage agent framework</span></h3>
+        <p class="zh">自研的智能体运行时。判读被写成一条流程：读图、判读、分流、成文四个节点，每个节点声明自己的输入输出字段与工具，运行轨迹逐步落盘。</p>
+        <p class="en">Our own agent runtime. Reading is written as a flow of four nodes, read, judge, triage, compose. Each node declares its fields and tools, and every run trace is persisted step by step.</p>
+        <ul class="list">
+          <li><span class="zh">流程即代码，节点可替换、可单测</span><span class="en">Flow as code; nodes are swappable and unit-testable</span></li>
+          <li><span class="zh">判读规则独立成文，模型换了规则不丢</span><span class="en">Rules live in their own document and survive model swaps</span></li>
+          <li><span class="zh">任意一例可回放到任意一步</span><span class="en">Any case can be replayed to any step</span></li>
+        </ul>
+      </article>
+      <article class="tcard reveal">
+        <div class="tc-head"><i class="mono">BRAIN</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">自研状态大脑</span><span class="en">Case-level brain</span></h3>
+        <p class="zh">在院内脱敏数据上自训的轻量状态模型。它不看像素，看的是逐框判断、原发癌种、病史与既往变化，输出病例级分级、把握度和分流决定。</p>
+        <p class="en">A lightweight case-level model trained in-house on de-identified data. It does not look at pixels; it reasons over the per-box calls, the primary tumor, history and change since prior scans, and outputs the case grade, confidence and triage decision.</p>
+        <ul class="list">
+          <li><span class="zh">把握度经过校准，低把握度自动转人工</span><span class="en">Calibrated confidence; low confidence routes to a physician</span></li>
+          <li><span class="zh">原发癌种转移模式作为先验进入判断</span><span class="en">Primary-tumor metastasis patterns enter as priors</span></li>
+          <li><span class="zh">与读图模型解耦，可独立评测与升级</span><span class="en">Decoupled from the reader; evaluated and upgraded on its own</span></li>
+        </ul>
+      </article>
+      <article class="tcard reveal">
+        <div class="tc-head"><i class="mono">RSI</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">RSI 自我迭代</span><span class="en">RSI self-improvement</span></h3>
+        <p class="zh">递归自我改进的闭环：医生的每次确认与改判都成为标注，自动汇入训练与评测集；新版本必须在同一批病例上配对评测通过，才能替换旧版本。</p>
+        <p class="en">A recursive self-improvement loop: every physician confirmation or override becomes a label and joins the training and evaluation sets; a new version replaces the old one only after passing a paired evaluation on the same cases.</p>
+        <ul class="list">
+          <li><span class="zh">规则也在迭代：从数据中验证的模式写进规则</span><span class="en">Rules iterate too: patterns verified in data become rules</span></li>
+          <li><span class="zh">每次只改一个变量，效果可归因</span><span class="en">One variable per round, so gains are attributable</span></li>
+          <li><span class="zh">不达门槛不上线</span><span class="en">Nothing ships below the gate</span></li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 自我迭代 ============ -->
+<section class="sec" id="rsi">
+  <div class="wrap rsi-in">
+    <div class="rsi-text reveal">
+      <div class="tag"><span class="mono">03 · RSI LOOP</span><span class="zh">自我迭代回路</span><span class="en">Self-improvement loop</span></div>
+      <h2><span class="zh">医生每改一次，系统就离下一版近一步。</span><span class="en">Every physician correction moves the system one step closer to its next version.</span></h2>
+      <p class="zh sub">复核不是终点，是数据的起点。回路上的五个环节全部自动衔接，人只在两个位置出现：复核时，和版本发布的放行时。</p>
+      <p class="en sub">Review is not the end; it is where data begins. The five stages of the loop are chained automatically. People appear at two points only: when reviewing, and when approving a release.</p>
+      <ol class="loop-steps">
+        <li><i class="mono">01</i><b><span class="zh">判读</span><span class="en">Read</span></b><span class="zh">流水线给出结构化结论</span><span class="en">The pipeline emits a structured record</span></li>
+        <li><i class="mono">02</i><b><span class="zh">复核留痕</span><span class="en">Review & log</span></b><span class="zh">确认、改判、关键病灶，逐框记录</span><span class="en">Confirm, override, flag key lesions, box by box</span></li>
+        <li><i class="mono">03</i><b><span class="zh">数据沉淀</span><span class="en">Curate</span></b><span class="zh">复核记录自动转为训练与评测样本</span><span class="en">Review logs become training and evaluation samples</span></li>
+        <li><i class="mono">04</i><b><span class="zh">配对评测</span><span class="en">Paired evaluation</span></b><span class="zh">同一批病例，新旧版本逐例对比</span><span class="en">Same cases, old and new versions compared case by case</span></li>
+        <li><i class="mono">05</i><b><span class="zh">版本放行</span><span class="en">Release gate</span></b><span class="zh">恶性召回不降、良性误报不升才替换</span><span class="en">Replace only if metastasis recall holds and benign false alarms do not rise</span></li>
+      </ol>
+      <div class="callout-box">
+        <i class="mono">EXAMPLE</i>
+        <p class="zh">规则也在回路里：从院内数据中验证出的原发癌种转移分布，被写进判读规则，再在同一批病例上配对评测，确认不增加良性误报后才保留。</p>
+        <p class="en">Rules are in the loop too: primary-tumor metastasis distributions verified in our own data were written into the reading rules, then paired-tested on the same cases and kept only after confirming no rise in benign false alarms.</p>
+      </div>
+    </div>
+    <div class="rsi-stage hud reveal"><svg id="rsiSvg" viewBox="0 0 700 640" preserveAspectRatio="xMidYMid meet"></svg></div>
+  </div>
+</section>
+
+<!-- ============ 工作台 ============ -->
+<section class="sec alt" id="workbench">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag"><span class="mono">04 · WORKBENCH</span><span class="zh">工作台</span><span class="en">Workbench</span></div>
+      <h2><span class="zh">医生看到的，是判断、依据和一键复核。</span><span class="en">What the physician sees: the call, the evidence, and one-click review.</span></h2>
+      <p class="zh sub">以下三块屏幕为同一套设计绘制的示意界面，病例、数字与图像均为合成数据。</p>
+      <p class="en sub">The three screens below are schematic renderings in the product's own design. All cases, numbers and images are synthetic.</p>
+    </div>
+
+    <div class="shot reveal">
+      <div class="shot-text">
+        <div class="tag"><span class="mono">01</span><span class="zh">病例判读页</span><span class="en">Case page</span></div>
+        <h3><span class="zh">两张图、编号框、逐框判断，和一张病例级结论卡。</span><span class="en">Two views, numbered boxes, per-box calls, and one case-level card.</span></h3>
+        <p class="zh">悬停任一行，图上对应的框同步高亮；滚轮放大、拖动平移。每一步都有时间线，可以追溯模型看了什么、用了哪条规则。</p>
+        <p class="en">Hover a row and the matching box lights up; scroll to zoom, drag to pan. Every stage has a timeline entry, so you can trace what the model looked at and which rule it applied.</p>
+      </div>
+      <div class="screen hud">
+        <div class="chrome"><i></i><i></i><i></i><span class="url mono">medivision-bone.local/case/S7c2e…</span></div>
+        <div class="app">
+          <div class="app-bar"><svg class="logo" viewBox="0 0 64 64" width="16" height="16"><rect x="2" y="2" width="60" height="60" rx="15" fill="#2563eb"/><path d="M44.5 20.5A17 17 0 1 0 49 32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="24" r="5" fill="#fb923c"/></svg><b>MediVision-Bone</b><span class="tab on"><span class="zh">工作台</span><span class="en">Worklist</span></span><span class="tab"><span class="zh">病例查询</span><span class="en">Cases</span></span><span class="tab"><span class="zh">统计</span><span class="en">Stats</span></span><span class="sp"></span><span class="pill live"><span class="zh">在线判读</span><span class="en">Live</span></span></div>
+          <div class="case-head"><b class="mono">S7c2e…</b><span class="zh">男 · 71 岁 · 前列腺癌 · 既往片 2</span><span class="en">M · 71 · Prostate cancer · 2 priors</span><span class="sp"></span><span class="stage"><i class="ok"></i><span class="zh">读图</span><span class="en">Read</span></span><span class="stage"><i class="ok"></i><span class="zh">判读</span><span class="en">Judge</span></span><span class="stage"><i class="ok"></i><span class="zh">分流</span><span class="en">Triage</span></span><span class="stage"><i class="ok"></i><span class="zh">成文</span><span class="en">Compose</span></span></div>
+          <div class="case-body">
+            <div class="views">
+              <div class="view"><div class="view-cap"><span class="zh">前位</span><span class="en">Anterior</span></div><svg class="mini" data-mini="ant" viewBox="0 0 400 800"></svg></div>
+              <div class="view"><div class="view-cap"><span class="zh">后位</span><span class="en">Posterior</span></div><svg class="mini" data-mini="post" viewBox="0 0 400 800"></svg></div>
+            </div>
+            <div class="side">
+              <div class="pcard">
+                <div class="pcard-h"><span class="zh">病例级判断</span><span class="en">Case-level call</span><span class="pill warn"><span class="zh">需人工复核</span><span class="en">Review</span></span></div>
+                <div class="tier"><span class="zh">可疑转移</span><span class="en">Suspicious for metastasis</span></div>
+                <div class="tierbar sm"><i></i><i></i><i class="on"></i><i></i></div>
+                <div class="muted"><span class="zh">把握度 0.78 · 候选 6 · 关键 2</span><span class="en">Confidence 0.78 · 6 candidates · 2 key</span></div>
+              </div>
+              <table class="ptable">
+                <thead><tr><th>#</th><th><span class="zh">部位</span><span class="en">Site</span></th><th><span class="zh">性质</span><span class="en">Nature</span></th><th><span class="zh">把握度</span><span class="en">Conf.</span></th></tr></thead>
+                <tbody>
+                  <tr class="hov"><td>2</td><td><span class="zh">腰 3 椎体</span><span class="en">L3 vertebra</span></td><td class="c-bad"><span class="zh">转移</span><span class="en">Metastasis</span></td><td>0.81</td></tr>
+                  <tr><td>5</td><td><span class="zh">右髂骨</span><span class="en">R ilium</span></td><td class="c-bad"><span class="zh">转移</span><span class="en">Metastasis</span></td><td>0.86</td></tr>
+                  <tr><td>1</td><td><span class="zh">颅骨右顶</span><span class="en">R parietal</span></td><td class="c-warn"><span class="zh">可疑</span><span class="en">Suspicious</span></td><td>0.62</td></tr>
+                  <tr><td>6</td><td><span class="zh">左股骨近端</span><span class="en">L prox. femur</span></td><td class="c-warn"><span class="zh">待定</span><span class="en">Indeterminate</span></td><td>0.52</td></tr>
+                  <tr><td>3</td><td><span class="zh">左肩峰</span><span class="en">L acromion</span></td><td class="c-ok"><span class="zh">退行性</span><span class="en">Degenerative</span></td><td>0.71</td></tr>
+                  <tr><td>4</td><td><span class="zh">右第 7 后肋</span><span class="en">R 7th rib</span></td><td class="c-ok"><span class="zh">外伤可能</span><span class="en">Likely trauma</span></td><td>0.44</td></tr>
+                </tbody>
+              </table>
+              <div class="review"><span class="mbtn p"><span class="zh">确认判读</span><span class="en">Confirm</span></span><span class="mbtn"><span class="zh">改判</span><span class="en">Override</span></span><span class="mbtn"><span class="zh">标记关键病灶</span><span class="en">Flag key lesion</span></span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot rev reveal">
+      <div class="shot-text">
+        <div class="tag"><span class="mono">02</span><span class="zh">工作台首页</span><span class="en">Worklist</span></div>
+        <h3><span class="zh">今天有多少例、多少例要人看，一眼知道。</span><span class="en">How many cases today, how many need a human, at a glance.</span></h3>
+        <p class="zh">待复核队列按把握度排序，低把握度的先看。数字面板和近两周趋势给科室一个节奏感。</p>
+        <p class="en">The review queue is sorted by confidence, lowest first. Tiles and a two-week trend give the department a sense of rhythm.</p>
+      </div>
+      <div class="screen hud">
+        <div class="chrome"><i></i><i></i><i></i><span class="url mono">medivision-bone.local/</span></div>
+        <div class="app">
+          <div class="app-bar"><svg class="logo" viewBox="0 0 64 64" width="16" height="16"><rect x="2" y="2" width="60" height="60" rx="15" fill="#2563eb"/><path d="M44.5 20.5A17 17 0 1 0 49 32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="24" r="5" fill="#fb923c"/></svg><b>MediVision-Bone</b><span class="tab on"><span class="zh">工作台</span><span class="en">Worklist</span></span><span class="tab"><span class="zh">病例查询</span><span class="en">Cases</span></span><span class="tab"><span class="zh">统计</span><span class="en">Stats</span></span><span class="sp"></span><span class="pill live"><span class="zh">在线判读</span><span class="en">Live</span></span></div>
+          <div class="dash">
+            <div class="tile"><div class="t-k"><span class="zh">待复核</span><span class="en">Pending review</span></div><div class="t-v">12</div></div>
+            <div class="tile"><div class="t-k"><span class="zh">今日已判</span><span class="en">Read today</span></div><div class="t-v">48</div></div>
+            <div class="tile"><div class="t-k"><span class="zh">转人工占比</span><span class="en">Sent to review</span></div><div class="t-v">31%</div></div>
+            <div class="tile trend"><div class="t-k"><span class="zh">近 14 天判读量</span><span class="en">Cases, last 14 days</span></div><div class="bars"><i style="--h:40%"></i><i style="--h:55%"></i><i style="--h:48%"></i><i style="--h:70%"></i><i style="--h:62%"></i><i style="--h:30%"></i><i style="--h:22%"></i><i style="--h:66%"></i><i style="--h:74%"></i><i style="--h:58%"></i><i style="--h:80%"></i><i style="--h:72%"></i><i style="--h:36%"></i><i style="--h:90%" class="now"></i></div></div>
+          </div>
+          <table class="wl">
+            <thead><tr><th><span class="zh">病例</span><span class="en">Case</span></th><th><span class="zh">基本信息</span><span class="en">Patient</span></th><th><span class="zh">原发</span><span class="en">Primary</span></th><th><span class="zh">分级</span><span class="en">Grade</span></th><th><span class="zh">把握度</span><span class="en">Conf.</span></th><th><span class="zh">状态</span><span class="en">Status</span></th></tr></thead>
+            <tbody>
+              <tr><td class="mono">S7c2e…</td><td><span class="zh">男 71</span><span class="en">M 71</span></td><td><span class="zh">前列腺癌</span><span class="en">Prostate</span></td><td><span class="chip warn"><span class="zh">可疑转移</span><span class="en">Suspicious</span></span></td><td>0.78</td><td><span class="zh">待复核</span><span class="en">Pending</span></td></tr>
+              <tr><td class="mono">S3f8a…</td><td><span class="zh">女 58</span><span class="en">F 58</span></td><td><span class="zh">乳腺癌</span><span class="en">Breast</span></td><td><span class="chip bad"><span class="zh">转移</span><span class="en">Metastasis</span></span></td><td>0.91</td><td><span class="zh">待复核</span><span class="en">Pending</span></td></tr>
+              <tr><td class="mono">Sb41d…</td><td><span class="zh">男 64</span><span class="en">M 64</span></td><td><span class="zh">肺癌</span><span class="en">Lung</span></td><td><span class="chip warn"><span class="zh">可疑转移</span><span class="en">Suspicious</span></span></td><td>0.57</td><td><span class="zh">待复核</span><span class="en">Pending</span></td></tr>
+              <tr><td class="mono">S9e07…</td><td><span class="zh">女 45</span><span class="en">F 45</span></td><td><span class="zh">甲状腺癌</span><span class="en">Thyroid</span></td><td><span class="chip ok"><span class="zh">未见转移</span><span class="en">No metastasis</span></span></td><td>0.93</td><td><span class="zh">已出具</span><span class="en">Issued</span></td></tr>
+              <tr><td class="mono">S12c6…</td><td><span class="zh">男 77</span><span class="en">M 77</span></td><td><span class="zh">前列腺癌</span><span class="en">Prostate</span></td><td><span class="chip ok"><span class="zh">未见转移</span><span class="en">No metastasis</span></span></td><td>0.88</td><td><span class="zh">已出具</span><span class="en">Issued</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot reveal">
+      <div class="shot-text">
+        <div class="tag"><span class="mono">03</span><span class="zh">判读助手</span><span class="en">Reading assistant</span></div>
+        <h3><span class="zh">问它“为什么这样判”，它用规则和图上的证据回答。</span><span class="en">Ask "why this call", and it answers with the rules and the evidence on the image.</span></h3>
+        <p class="zh">助手绑定当前病例，能查判读规则、对比既往片、检索病例库统计；医生也可以让它改判，改动同样留痕。</p>
+        <p class="en">The assistant is bound to the current case: it can cite the rules, compare with priors and query cohort statistics. A physician can also ask it to revise the call, and the revision is logged too.</p>
+      </div>
+      <div class="screen chat-screen">
+        <div class="chatwin hud">
+          <div class="cw-head"><svg class="logo" viewBox="0 0 64 64" width="22" height="22"><rect x="2" y="2" width="60" height="60" rx="15" fill="#2563eb"/><path d="M44.5 20.5A17 17 0 1 0 49 32" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="40" cy="24" r="5" fill="#fb923c"/></svg><div><b><span class="zh">MediVision-Bone 助手</span><span class="en">MediVision-Bone assistant</span></b><div class="muted"><span class="zh">当前病例 · 已判读</span><span class="en">Current case · judged</span> · <span class="mono">S7c2e…</span></div></div></div>
+          <div class="cw-body">
+            <div class="msg me"><span class="zh">为什么这样判？</span><span class="en">Why this call?</span></div>
+            <div class="msg ai">
+              <p class="zh">这例判为<b>可疑转移</b>，依据三点：</p>
+              <p class="en">The case is graded <b>suspicious for metastasis</b> for three reasons:</p>
+              <ol class="zh"><li>腰 3 椎体与右髂骨为中重度浓聚，形态不符合退行性分布；</li><li>原发为前列腺癌，骨盆与腰椎是其高发转移部位（规则 I6b）；</li><li>既往片同部位未见显示，属于新发。</li></ol>
+              <ol class="en"><li>L3 and the right ilium show moderate-to-intense uptake that does not fit a degenerative distribution;</li><li>the primary is prostate cancer, and pelvis and lumbar spine are its most common sites (rule I6b);</li><li>neither site was present on the prior scan, so both are new.</li></ol>
+              <p class="zh">右第 7 后肋的点状浓聚更像外伤，未计入。建议结合 CT 或 MRI 进一步评估。</p>
+              <p class="en">The punctate focus at the right 7th rib looks traumatic and was not counted. CT or MRI correlation is suggested.</p>
+              <div class="tools"><span class="zh">查看判读规则</span><span class="en">View rules</span><span class="zh">对比既往片</span><span class="en">Compare priors</span></div>
+            </div>
+          </div>
+          <div class="cw-foot"><span class="zh">输入问题，或让助手修改判读…</span><span class="en">Ask a question, or ask it to revise the call…</span><b><span class="zh">发送</span><span class="en">Send</span></b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 安全与质控 ============ -->
+<section class="sec" id="safety">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <div class="tag"><span class="mono">05 · SAFETY & QC</span><span class="zh">数据安全与质控</span><span class="en">Data safety & quality control</span></div>
+      <h2><span class="zh">数据不出院，版本过门槛，签发权在医生。</span><span class="en">Data stays in the hospital, versions pass a gate, and the physician signs.</span></h2>
+    </div>
+    <div class="safety-grid">
+      <div class="tcard reveal">
+        <div class="tc-head"><i class="mono">DATA PATH</i></div>
+        <h3><span class="zh">数据从采集到训练的每一步都在院内</span><span class="en">Every step from acquisition to training stays on premises</span></h3>
+        <ol class="chain">
+          <li><b><span class="zh">采集</span><span class="en">Acquire</span></b><span class="zh">前后位图像、基本信息、临床诊断、既往片结论</span><span class="en">Both views, demographics, diagnosis, prior conclusions</span></li>
+          <li><b><span class="zh">脱敏</span><span class="en">De-identify</span></b><span class="zh">病例改用单向加密编号；映射表与密钥只留院内</span><span class="en">Cases get one-way encrypted IDs; the mapping and key never leave the hospital</span></li>
+          <li><b><span class="zh">院内存储与训练</span><span class="en">On-premise storage & training</span></b><span class="zh">训练、评测、推理都在院内服务器，不经公网</span><span class="en">Training, evaluation and inference run on hospital servers, never over the public internet</span></li>
+          <li><b><span class="zh">访问与留痕</span><span class="en">Access & audit</span></b><span class="zh">工作台需登录，账号由科室管理；每一次判读、改判与对话都有记录</span><span class="en">Login required, accounts managed by the department; every call, override and conversation is logged</span></li>
+        </ol>
+      </div>
+      <div class="tcard reveal">
+        <div class="tc-head"><i class="mono">RELEASE GATES</i></div>
+        <h3><span class="zh">每个版本上线前必须过的门槛</span><span class="en">Gates every version must pass before release</span></h3>
+        <ul class="gates">
+          <li><i class="gate"></i><b><span class="zh">配对评测</span><span class="en">Paired evaluation</span></b><span class="zh">同一批病例、同一套金标，新旧版本逐例对比</span><span class="en">Same cases, same reference, old and new compared case by case</span></li>
+          <li><i class="gate"></i><b><span class="zh">恶性召回不降</span><span class="en">Metastasis recall holds</span></b><span class="zh">漏掉的转移病例数不能比上一版多</span><span class="en">No more missed metastatic cases than the previous version</span></li>
+          <li><i class="gate"></i><b><span class="zh">良性误报不升</span><span class="en">Benign false alarms do not rise</span></b><span class="zh">正常病例被判成转移，单独统计、单独盯</span><span class="en">Normal cases called metastatic are counted and watched separately</span></li>
+          <li><i class="gate"></i><b><span class="zh">关键病灶覆盖</span><span class="en">Key-lesion coverage</span></b><span class="zh">医生报告里的关键病灶要被报出，且判断一致</span><span class="en">Key lesions in the physician's report must be reported with a matching call</span></li>
+          <li><i class="gate"></i><b><span class="zh">把握度校准</span><span class="en">Calibration</span></b><span class="zh">说 0.8 就要有八成对；低把握度必须转人工</span><span class="en">0.8 must mean right eight times in ten; low confidence must go to a physician</span></li>
+        </ul>
+      </div>
+    </div>
+    <p class="disclaimer reveal"><span class="mono">NOTICE</span><span class="zh">MediVision-Bone 目前为科研项目，不是医疗器械，其输出不作为临床诊断依据。</span><span class="en">MediVision-Bone is a research project, not a medical device. Its output is not a basis for clinical diagnosis.</span></p>
+  </div>
+</section>
+
+<!-- ============ 联系 ============ -->
+<section class="sec alt" id="contact">
+  <div class="wrap contact reveal">
+    <div>
+      <div class="tag"><span class="mono">06 · CONTACT</span><span class="zh">合作与联系</span><span class="en">Collaboration & contact</span></div>
+      <h2><span class="zh">在找愿意一起把判读做扎实的科室和同行。</span><span class="en">Looking for departments and peers who want to get bone-scan reading right.</span></h2>
+      <p class="zh sub">复核反馈、多中心评测、方法讨论，都欢迎。技术报告与代码整理中。</p>
+      <p class="en sub">Review feedback, multi-center evaluation, methods discussion: all welcome. The technical report and code are being prepared.</p>
+    </div>
+    <div class="contact-actions">
+      <!-- TODO: 组织公开后把 href 换成仓库地址 -->
+      <a class="btn primary" href="#" aria-disabled="true"><span class="zh">GitHub · 即将公开</span><span class="en">GitHub · coming soon</span></a>
+      <!-- TODO: 填联系邮箱 mailto: -->
+      <a class="btn ghost" href="#" aria-disabled="true"><span class="zh">技术报告 · 整理中</span><span class="en">Tech report · in preparation</span></a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span class="mono">© 2026 MEDIVISION-BONE</span>
+    <span class="zh">本页所有界面、病例与数字均为示意数据。</span><span class="en">All screens, cases and figures on this page are synthetic.</span>
+    <a href="#top"><span class="zh">回到顶部</span><span class="en">Back to top</span></a>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
