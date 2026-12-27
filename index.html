@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>MediVision · 医学影像智能系统研究团队</title>
-<meta name="description" content="MediVision：算法研究者与临床医生组成的联合团队，沿数据 → 大脑 → 临床应用构建医学影像智能系统。自研 Sage 智能体框架、多模态大模型与 U-SAM 特征提取网络。" />
-<meta property="og:title" content="MediVision · 医学影像智能系统研究团队" />
-<meta property="og:description" content="让医学影像判读可计算、可审计、可迭代。" />
+<title>MediVision · 核医学科学计算与 AI for Science</title>
+<meta name="description" content="MediVision：科学计算与数据科学研究团队，愿景是核医学垂直领域的科学计算与 AI for Science。工作分数据、大脑、落地三块，整体是一条 RSI 自我迭代回路。自研 Sage 智能体框架、多模态大模型与 U-SAM 特征提取网络。" />
+<meta property="og:title" content="MediVision · 核医学科学计算与 AI for Science" />
+<meta property="og:description" content="数据、大脑、落地，整体是一条 RSI 自我迭代回路。" />
 <meta name="theme-color" content="#070b16" />
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='15' fill='%232563eb'/%3E%3Cpath d='M44.5 20.5A17 17 0 1 0 49 32' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='24' r='5' fill='%23fb923c'/%3E%3C/svg%3E" />
 <link rel="stylesheet" href="styles.css" />
@@ -38,10 +38,10 @@
   <div class="sweep" aria-hidden="true"></div>
   <div class="wrap hero-in">
     <div class="hero-text">
-      <div class="tag"><span class="mono">MEDIVISION · RESEARCH GROUP</span><span class="zh">医学影像智能系统 · 研究团队</span><span class="en">Medical imaging AI · research group</span></div>
-      <h1><span class="zh">让医学影像判读<br />可计算、可审计、可迭代。</span><span class="en">Medical image reading that is computable, auditable and self-improving.</span></h1>
-      <p class="lead zh">MediVision 是算法研究者与临床医生组成的联合团队。我们沿着 <b>数据 → 大脑 → 临床应用</b> 一条线做事：在院内沉淀数据，自研模型与智能体框架，再回到科室的日常判读里，由医生的每一次复核推动下一版。</p>
-      <p class="lead en">MediVision is a joint team of algorithm researchers and clinicians. We work along one line, <b>data → brain → clinical application</b>: curate data inside the hospital, build our own models and agent framework, and bring them back into daily reading, where every physician review drives the next version.</p>
+      <div class="tag"><span class="mono">MEDIVISION · SCIENTIFIC COMPUTING</span><span class="zh">科学计算 · 数据科学 · AI for Science</span><span class="en">Scientific computing · data science · AI for science</span></div>
+      <h1><span class="zh">核医学垂直领域的<br />科学计算与 AI for Science。</span><span class="en">Scientific computing and AI for science, built for nuclear medicine.</span></h1>
+      <p class="lead zh">MediVision 是一个做科学计算与数据科学的研究团队，由算法研究者与临床医生共同组成。愿景是把核医学这个垂直领域的判读、数据与决策做成可计算、可审计、可迭代的系统。工作分三块：<b>数据、大脑、落地</b>，整体是一条 RSI 自我迭代回路。</p>
+      <p class="lead en">MediVision is a scientific-computing and data-science research team of algorithm researchers and clinicians. Our vision is to make reading, data and decisions in nuclear medicine computable, auditable and self-improving. The work has three parts, <b>data, brain, deployment</b>, wrapped in one RSI self-improvement loop.</p>
       <div class="cta">
         <a class="btn primary" href="#focus"><span class="zh">研究方向</span><span class="en">Directions</span></a>
         <a class="btn ghost" href="#work"><span class="zh">自研成果</span><span class="en">What we built</span></a>
@@ -55,8 +55,8 @@
     </div>
     <div class="hero-stage hud">
       <div class="halo" aria-hidden="true"></div>
-      <div class="readout mono" aria-hidden="true"><div><b>LOOP</b>data → brain → clinic</div><div><b>RUNTIME</b>sage</div><div><b>MODELS</b>mllm · u-sam · brain</div><div><b>REVIEW</b>physician in the loop</div></div>
-      <svg id="loopFig" class="fig" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid meet" aria-label="Data, brain and clinical application loop"></svg>
+      <div class="readout mono" aria-hidden="true"><div><b>FIELD</b>nuclear medicine</div><div><b>LOOP</b>data → brain → deploy</div><div><b>RUNTIME</b>sage</div><div><b>MODELS</b>mllm · u-sam · brain</div><div><b>REVIEW</b>physician in the loop</div></div>
+      <svg id="loopFig" class="fig" viewBox="0 0 720 600" preserveAspectRatio="xMidYMid meet" aria-label="Data, brain and deployment: one RSI loop"></svg>
     </div>
   </div>
 </section>
@@ -66,9 +66,9 @@
   <div class="wrap">
     <div class="sec-head reveal">
       <div class="tag"><span class="mono">01 · DIRECTIONS</span><span class="zh">研究方向</span><span class="en">Directions</span></div>
-      <h2><span class="zh">三件事，串成一条闭环。</span><span class="en">Three things, chained into one loop.</span></h2>
-      <p class="sub zh">数据决定模型的上限，大脑决定系统能做什么，临床应用决定这些是否真的有用；医生的复核再把临床变回数据。</p>
-      <p class="sub en">Data sets the ceiling, the brain decides what the system can do, and clinical application decides whether any of it is useful. Physician review then turns the clinic back into data.</p>
+      <h2><span class="zh">数据、大脑、落地，整体是一条 RSI 回路。</span><span class="en">Data, brain, deployment: one RSI loop.</span></h2>
+      <p class="sub zh">数据决定上限，大脑决定系统能做什么，落地决定这些是否真的有用；落地产生的复核再变回数据，循环往复，这就是 RSI 自我迭代。</p>
+      <p class="sub en">Data sets the ceiling, the brain decides what the system can do, and deployment decides whether any of it is useful. Reviews from deployment turn back into data, round after round: that is RSI.</p>
     </div>
     <div class="grid3">
       <article class="tcard reveal">
@@ -94,10 +94,10 @@
         </ul>
       </article>
       <article class="tcard reveal">
-        <div class="tc-head"><i>CLINICAL</i><span class="chip-dot"></span></div>
-        <h3><span class="zh">临床应用</span><span class="en">Clinical application</span></h3>
-        <p class="zh">用 Sage 智能体框架把模型编排成可审计的判读流程，落到医生每天用的工作台。医生在回路中，签发权在医生。</p>
-        <p class="en">The Sage agent framework orchestrates the models into an auditable reading flow that lives in the physicians' daily workbench. The physician stays in the loop and holds the final say.</p>
+        <div class="tc-head"><i>DEPLOY</i><span class="chip-dot"></span></div>
+        <h3><span class="zh">落地</span><span class="en">Deployment</span></h3>
+        <p class="zh">用 Sage 智能体框架把模型编排成可审计的判读流程，落到科室每天用的工作台。医生在回路中，签发权在医生；落地不是终点，复核留痕就是下一轮的数据。</p>
+        <p class="en">The Sage agent framework orchestrates the models into an auditable reading flow that lives in the department's daily workbench. The physician stays in the loop and holds the final say; deployment is not the end, the review logs are the next round's data.</p>
         <ul class="list">
           <li><span class="zh">判读规则独立成文，与模型解耦</span><span class="en">Reading rules kept as a separate document, decoupled from models</span></li>
           <li><span class="zh">工作台 + 判读助手，每一步可追溯</span><span class="en">Workbench + reading assistant, every step traceable</span></li>
@@ -210,8 +210,8 @@
       <div class="reveal">
         <div class="tag"><span class="mono">04 · TEAM</span><span class="zh">团队</span><span class="en">Team</span></div>
         <h2><span class="zh">算法研究者和临床医生，坐在同一张桌子前。</span><span class="en">Algorithm researchers and clinicians at the same table.</span></h2>
-        <p class="sub zh">MediVision 由算法与工程研究者、核医学与影像科医生共同组成。工程侧负责框架、模型与工作台，临床侧负责判读规则、复核与评测标准；每一版模型是否放行，由医生说了算。核心成员参与过 Atom 大模型、Llama 中文模型等开源大模型工作。</p>
-        <p class="sub en">MediVision brings together algorithm and systems researchers with nuclear medicine and radiology physicians. The engineering side owns the framework, models and workbench; the clinical side owns the reading rules, review and evaluation standards. Whether a model version ships is the physicians' call. Core members have contributed to open-source LLM work including the Atom model and the Chinese Llama models.</p>
+        <p class="sub zh">MediVision 是一个科学计算与数据科学团队，由算法与工程研究者、核医学与影像科医生共同组成。工程侧负责框架、模型与工作台，临床侧负责判读规则、复核与评测标准；每一版模型是否放行，由医生说了算。核心成员参与过 Atom 大模型、Llama 中文模型等开源大模型工作。</p>
+        <p class="sub en">MediVision is a scientific-computing and data-science team that brings together algorithm and systems researchers with nuclear medicine and radiology physicians. The engineering side owns the framework, models and workbench; the clinical side owns the reading rules, review and evaluation standards. Whether a model version ships is the physicians' call. Core members have contributed to open-source LLM work including the Atom model and the Chinese Llama models.</p>
         <ul class="principles">
           <li><i class="mono">01</i><b><span class="zh">医生在回路</span><span class="en">Physician in the loop</span></b><span><span class="zh">复核、改判、放行都由医生完成并留痕</span><span class="en">Review, override and release are done and logged by physicians</span></span></li>
           <li><i class="mono">02</i><b><span class="zh">规则先于模型</span><span class="en">Rules before models</span></b><span><span class="zh">判读规则独立成文，模型换代规则不丢</span><span class="en">Reading rules are a separate document that survives model upgrades</span></span></li>

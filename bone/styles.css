@@ -45,6 +45,8 @@ html[data-lang="en"] .zh { display: none !important; }
 .nav { position: fixed; top: 0; left: 0; right: 0; z-index: 50; height: 64px; backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background: rgba(7, 11, 22, .55); border-bottom: 1px solid var(--line); }
 .nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--line-cyan) 30%, var(--line-cyan) 70%, transparent); }
 .nav-in { height: 64px; display: flex; align-items: center; gap: 28px; }
+.back { font-size: 12.5px; color: var(--ink-3); white-space: nowrap; padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line); margin-right: -10px; transition: color .15s, border-color .15s; }
+.back:hover { color: var(--ink); border-color: var(--line-cyan); }
 .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 16px; white-space: nowrap; }
 .brand .logo { filter: drop-shadow(0 6px 14px rgba(37, 99, 235, .5)); }
 .brand em { font-style: normal; font-size: 10px; color: var(--cyan); border: 1px solid var(--line-cyan); border-radius: 4px; padding: 1px 6px; margin-left: 2px; }

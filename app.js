@@ -6,8 +6,8 @@
 
   /* ---------- 首屏：数据 → 大脑 → 临床应用 闭环 ---------- */
   var LT = {
-    zh: { nodes: [["数据", "脱敏 · 标注 · 评测集"], ["大脑", "U-SAM · 多模态 · 状态大脑"], ["临床应用", "Sage 流程 · 工作台 · 医生复核"]], ret: "复核留痕回流", c2: "数据 · 大脑 · 临床", c3: "CLOSED LOOP" },
-    en: { nodes: [["Data", "de-identified · annotated · eval"], ["Brain", "U-SAM · MLLM · state brain"], ["Clinic", "Sage flows · workbench · review"]], ret: "review flows back", c2: "data · brain · clinic", c3: "CLOSED LOOP" }
+    zh: { nodes: [["数据", "脱敏 · 标注 · 评测集"], ["大脑", "U-SAM · 多模态 · 状态大脑"], ["落地", "Sage 流程 · 工作台 · 医生复核"]], ret: "复核留痕回流", c2: "递归自我改进 · 数据 · 大脑 · 落地", c3: "MEDIVISION" },
+    en: { nodes: [["Data", "de-identified · annotated · eval"], ["Brain", "U-SAM · MLLM · state brain"], ["Deploy", "Sage flows · workbench · review"]], ret: "review flows back", c2: "recursive self-improvement · data · brain · deploy", c3: "MEDIVISION" }
   };
   function loopSvg(lang) {
     var T = LT[lang] || LT.zh, cx = 360, cy = 300, R = 180, r = 34;
@@ -33,7 +33,7 @@
     }
     var mid = (90 + 210) / 2 * Math.PI / 180, rx = cx + (R + 26) * Math.cos(mid), ry = cy + (R + 26) * Math.sin(mid);
     s += '<text class="ret" text-anchor="end" x="' + (rx - 4).toFixed(1) + '" y="' + (ry + 4).toFixed(1) + '">' + T.ret + "</text>";
-    s += '<text class="center1" x="' + cx + '" y="' + (cy + 2) + '">MEDIVISION</text><text class="center2" x="' + cx + '" y="' + (cy + 30) + '">' + T.c2 + '</text><text class="center3" x="' + cx + '" y="' + (cy + 52) + '">' + T.c3 + "</text>";
+    s += '<text class="center1" x="' + cx + '" y="' + (cy + 8) + '">RSI</text><text class="center2" x="' + cx + '" y="' + (cy + 30) + '">' + T.c2 + '</text><text class="center3" x="' + cx + '" y="' + (cy + 52) + '">' + T.c3 + "</text>";
     return s;
   }
 
@@ -43,7 +43,7 @@
     l = l === "en" ? "en" : "zh";
     root.dataset.lang = l; root.lang = l === "zh" ? "zh-CN" : "en";
     try { localStorage.setItem("mvb_lang", l); } catch (e) { /* 隐私模式 */ }
-    document.title = l === "zh" ? "MediVision · 医学影像智能系统研究团队" : "MediVision · Medical imaging AI research group";
+    document.title = l === "zh" ? "MediVision · 核医学科学计算与 AI for Science" : "MediVision · Scientific computing and AI for science in nuclear medicine";
     Array.prototype.forEach.call(document.querySelectorAll(".lang-btn"), function (b) { b.classList.toggle("on", b.dataset.lang === l); });
     if (fig) fig.innerHTML = loopSvg(l);
   }
